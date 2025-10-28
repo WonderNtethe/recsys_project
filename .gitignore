@@ -1,0 +1,31 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.vscode/
+.venv/
+venv/
+env/
+ENV/
+build/
+dist/
+*.egg-info/
+
+# Data and results
+Data/
+data_raw/
+results/
+logs/
+checkpoints/
+saved_models/
+
+# Jupyter
+*.ipynb_checkpoints
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Local packaging/build
+*.spec
+build/
+dist/

@@ -1,0 +1,34 @@
+dataset: YooChoose
+data_path: /content/drive/My Drive/recsys_project/data
+
+USER_ID_FIELD: user_id
+ITEM_ID_FIELD: item_id
+TIME_FIELD: timestamp
+load_col:
+  inter: [user_id, item_id, timestamp]
+
+# Placeholder for model, to be set dynamically in Python
+model: PLACEHOLDER_MODEL
+
+hidden_size: 64
+epochs: 50
+train_batch_size: 2048
+eval_batch_size: 2048
+learner: adam
+learning_rate: 0.001
+
+eval_args:
+  split: {'RS': [0.8, 0.1, 0.1]}
+  order: TO
+  group_by: user
+  mode: full
+
+metrics: ['Recall', 'NDCG', 'Hit']
+topk: [10]
+valid_metric: Recall@5
+
+use_gpu: True
+device: cuda
+seed: 2022
+reproducibility: True
+train_neg_sample_args: ~

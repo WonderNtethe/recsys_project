@@ -1,0 +1,6 @@
+torch
+numpy
+pandas
+recbole
+# If your code uses extra libs add them here (e.g., scikit-learn, scipy, tqdm)
+# Note: Pin versions before distribution, e.g. torch==2.2.0; recbole==0.2.3

@@ -1,0 +1,41 @@
+
+# Base Configuration (optional, can include common settings)
+# For simplicity, defining necessary parameters directly
+
+# Dataset and Data path
+dataset: YooChoose
+data_path: /content/drive/My Drive/recsys_project/data/
+
+# Data processing parameters (should match data conversion)
+# For YooChoose, typically user_id, item_id, timestamp are the main fields
+USER_ID_FIELD: user_id
+ITEM_ID_FIELD: item_id
+TIME_FIELD: timestamp
+# Columns to load from the interaction file
+load_col:
+  inter: [user_id, item_id, timestamp]
+
+
+# Model
+model: GRU4Rec
+
+# Trainer
+epochs: 200 # Use a large number for early stopping
+eval_step: 1 # Evaluate every epoch
+stopping_step: 10 # Stop if validation metric doesn't improve for 10 epochs
+valid_metric: Recall@10 # Metric to monitor for early stopping
+eval_neg_sample_num: 100 # Number of negative samples for evaluation
+loss_type: CE # Explicitly set loss type to Cross-Entropy
+train_neg_sample_args: ~ # Set to None for CE loss compatibility
+
+
+# Model-specific Parameters for GRU4Rec
+hidden_size: 64
+embedding_size: 64 # GRU4Rec requires embedding_size
+
+# Other parameters (can be added as needed)
+learning_rate: 0.001
+train_batch_size: 4096
+eval_batch_size: 4096
+dataloader_num_workers: 0 # Set to 0 for Colab compatibility
+device: cuda # Use GPU if available

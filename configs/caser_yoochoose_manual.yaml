@@ -1,0 +1,64 @@
+
+# Caser Configuration for YooChoose Dataset
+dataset: YooChoose
+data_path: /content/drive/My Drive/recsys_project/data/ # Point to the directory *containing* the YooChoose dataset folder
+
+model: Caser # Explicitly set the model to Caser
+
+USER_ID_FIELD: user_id
+ITEM_ID_FIELD: item_id
+TIME_FIELD: timestamp
+# Columns to load from the interaction file
+load_col:
+  inter: [user_id, item_id, timestamp]
+
+# Model-specific parameters for Caser
+# These should match the parameters used in the model's __init__
+hidden_size: 64
+embedding_size: 64
+n_h: 4 # Number of vertical filters
+n_v: 8 # Number of horizontal filters
+l: 5 # Filter length for horizontal filters
+l2: 0.0 # L2 regularization
+dropout: 0.5 # Dropout rate
+
+# Data processing settings
+# These should align with how you want to split and process the data for sequential models
+# For sequential recommendation, 'seq_len' is important
+# Consider adding filtering for minimum user/item interactions if needed
+
+# Evaluation settings
+eval_args:
+  split: {'RS': [0.8, 0.1, 0.1]} # Random split example, adjust as needed
+  order: TO # Temporal ordering for sequential models
+  group_by: user
+  mode: full # Evaluate on the full item set
+
+metrics: ['Recall', 'NDCG', 'Hit']
+topk: [10]
+valid_metric: Recall@10 # Metric to monitor during validation
+
+# Trainer settings
+epochs: 200 # Set epochs to 200 as requested
+train_batch_size: 4096
+eval_batch_size: 4096
+learner: adam
+learning_rate: 0.001
+
+# Early stopping settings
+# Early stopping is typically controlled by trainer parameters and valid_metric
+# By setting epochs high and using a valid_metric, RecBole's Trainer will handle early stopping
+# based on the performance on the validation set if patience is configured (default patience is usually 10)
+
+
+# Device settings
+use_gpu: True
+device: cuda # Use GPU if available
+
+# Seed for reproducibility
+seed: 2022
+reproducibility: True
+
+# Explicitly set train_neg_sample_args to None for compatibility with CE loss
+# If you are using sampling-based loss, adjust this.
+train_neg_sample_args: ~
